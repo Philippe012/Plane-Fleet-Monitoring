@@ -56,7 +56,7 @@ def format_event(row: dict, alerts: list) -> str:
     
     if alerts:
         for a in alerts:
-            line += f"\n⚠ ALERT [{a['severity']}] {a['alert']} "
+            line += f"\nALERT [{a['severity']}] {a['alert']} "
             line += f"(val={a['actual']}, threshold={a['threshold']})"
     return line
 
