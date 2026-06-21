@@ -1,0 +1,21 @@
+Query:
+hour, time_of_day,
+    COUNT(*)                                  AS flights,
+    ROUND(AVG(dep_delay),        1)           AS avg_dep_delay,
+    ROUND(AVG(is_on_time) * 100, 2)           AS on_time_pct,
+    ROUND(AVG(is_failure) * 100, 2)           AS failure_pct,
+    ROUND(AVG(is_cancelled)*100, 2)           AS abort_pct
+FROM flights
+GROUP BY hour, time_of_day
+ORDER BY hour;
+
+Error:
+Execution failed on sql 'hour, time_of_day,
+    COUNT(*)                                  AS flights,
+    ROUND(AVG(dep_delay),        1)           AS avg_dep_delay,
+    ROUND(AVG(is_on_time) * 100, 2)           AS on_time_pct,
+    ROUND(AVG(is_failure) * 100, 2)           AS failure_pct,
+    ROUND(AVG(is_cancelled)*100, 2)           AS abort_pct
+FROM flights
+GROUP BY hour, time_of_day
+ORDER BY hour;': near "hour": syntax error

@@ -1,0 +1,29 @@
+Query:
+COUNT(*)                                              AS total_missions,
+    ROUND(AVG(mission_success) * 100, 2)                  AS mission_success_rate_pct,
+    ROUND(AVG(is_on_time)      * 100, 2)                  AS on_time_rate_pct,
+    ROUND(AVG(is_cancelled)    * 100, 2)                  AS abort_rate_pct,
+    ROUND(AVG(is_failure)      * 100, 2)                  AS failure_rate_pct,
+    ROUND(AVG(dep_delay),  1)                             AS avg_departure_delay_min,
+    ROUND(AVG(arr_delay),  1)                             AS avg_arrival_delay_min,
+    ROUND(AVG(air_time),   1)                             AS avg_mission_duration_min,
+    ROUND(AVG(speed_mph),  1)                             AS avg_speed_mph,
+    COUNT(DISTINCT carrier)                               AS active_carriers,
+    COUNT(DISTINCT tailnum)                              AS active_planes,
+    COUNT(DISTINCT route)                                 AS total_routes
+FROM flights;
+
+Error:
+Execution failed on sql 'COUNT(*)                                              AS total_missions,
+    ROUND(AVG(mission_success) * 100, 2)                  AS mission_success_rate_pct,
+    ROUND(AVG(is_on_time)      * 100, 2)                  AS on_time_rate_pct,
+    ROUND(AVG(is_cancelled)    * 100, 2)                  AS abort_rate_pct,
+    ROUND(AVG(is_failure)      * 100, 2)                  AS failure_rate_pct,
+    ROUND(AVG(dep_delay),  1)                             AS avg_departure_delay_min,
+    ROUND(AVG(arr_delay),  1)                             AS avg_arrival_delay_min,
+    ROUND(AVG(air_time),   1)                             AS avg_mission_duration_min,
+    ROUND(AVG(speed_mph),  1)                             AS avg_speed_mph,
+    COUNT(DISTINCT carrier)                               AS active_carriers,
+    COUNT(DISTINCT tailnum)                              AS active_planes,
+    COUNT(DISTINCT route)                                 AS total_routes
+FROM flights;': near "COUNT": syntax error

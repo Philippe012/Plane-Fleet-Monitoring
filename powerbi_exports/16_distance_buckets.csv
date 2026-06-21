@@ -1,0 +1,4 @@
+distance_bucket,flights,on_time_rate,failure_rate,avg_dep_delay,avg_arr_delay,avg_speed,avg_efficiency,carriers,routes
+LONG (1500+mi),72163,78.16,6.59,11.3,2.4,517.9,-3.74,11,48
+MEDIUM (500-1500mi),179153,75.64,8.37,12.8,7.7,465.8,-16.07,12,113
+SHORT (<500mi),76747,75.31,9.5,13.3,9.3,365.7,-50.81,12,62

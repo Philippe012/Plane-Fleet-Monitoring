@@ -1,0 +1,5 @@
+season,missions,avg_dep_delay,avg_arr_delay,on_time_pct,failure_pct,abort_pct,avg_speed_mph
+SPRING,83758,13.3,6.8,75.63,8.69,0.2,454.9
+SUMMER,84374,18.2,13.0,71.15,11.56,0.3,469.3
+FALL,82727,6.1,-1.2,84.07,4.67,0.15,458.5
+WINTER,77204,12.5,9.0,73.57,7.96,0.23,430.8

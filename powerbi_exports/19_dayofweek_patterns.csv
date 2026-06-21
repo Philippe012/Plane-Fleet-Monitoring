@@ -1,0 +1,8 @@
+dayofweek,flights,on_time_rate,failure_rate,avg_delay,avg_speed
+Monday,49398,74.52,9.66,14.7,451.0
+Tuesday,49223,76.88,7.51,10.6,451.7
+Wednesday,48753,76.23,7.72,11.7,452.4
+Thursday,48568,72.16,10.2,16.1,453.7
+Friday,48642,73.71,9.3,14.7,454.5
+Saturday,37896,82.86,5.23,7.6,459.9
+Sunday,45583,78.1,7.36,11.5,455.3

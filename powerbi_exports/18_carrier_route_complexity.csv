@@ -1,0 +1,17 @@
+carrier,name,total_flights,unique_routes,unique_dests,avg_distance,avg_delay,failure_rate,on_time_rate,routes_per_1k_flights
+9E,Endeavor Air Inc.,17345,76,48,531.7,16.5,11.4,74.86,4.38
+AA,American Airlines Inc.,32059,25,19,1343.3,8.6,6.56,80.92,0.78
+AS,Alaska Airlines Inc.,712,1,1,2402.0,5.8,5.9,85.25,1.4
+B6,JetBlue Airways,54137,55,42,1070.1,13.0,8.57,73.77,1.02
+DL,Delta Air Lines Inc.,47746,55,40,1238.2,9.2,5.71,81.62,1.15
+EV,ExpressJet Airlines Inc.,51251,102,61,563.3,19.9,13.52,68.45,1.99
+F9,Frontier Airlines Inc.,681,1,1,1620.0,20.2,10.72,62.7,1.47
+FL,AirTran Airways Corporation,3181,3,3,665.0,18.6,9.93,66.33,0.94
+HA,Hawaiian Airlines Inc.,342,1,1,4983.0,4.9,2.92,87.43,2.92
+MQ,Envoy Air,25076,24,20,570.6,10.5,8.02,72.82,0.96
+OO,SkyWest Airlines Inc.,29,5,5,509.3,12.6,13.79,75.86,172.41
+UA,United Air Lines Inc.,57916,53,47,1532.0,12.0,6.76,78.03,0.92
+US,US Airways Inc.,19842,9,5,560.8,3.8,3.88,82.01,0.45
+VX,Virgin America,5127,7,5,2499.5,12.8,7.26,81.76,1.37
+WN,Southwest Airlines Co.,12075,17,11,997.3,17.7,8.99,74.95,1.41
+YV,Mesa Airlines Inc.,544,3,3,376.4,18.9,14.34,68.57,5.51

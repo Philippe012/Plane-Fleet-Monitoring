@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_827a9b5121e6c548cd7e21687d4afd20 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+<div style="position:fixed;bottom:30px;left:30px;z-index:999;background:white;
+            padding:12px;border-radius:8px;font-family:Arial;font-size:12px;
+            box-shadow:2px 2px 6px rgba(0,0,0,0.3)">
+  <b>Route Failure Rate</b><br>
+  <span style="color:#00cc44">■</span> &lt;5% — Low risk<br>
+  <span style="color:#ffaa00">■</span> 5–10% — Medium<br>
+  <span style="color:#ff5500">■</span> 10–20% — High<br>
+  <span style="color:#cc0000">■</span> &gt;20% — Critical
+</div>
+    
+            <div class="folium-map" id="map_827a9b5121e6c548cd7e21687d4afd20" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_827a9b5121e6c548cd7e21687d4afd20 = L.map(
+                "map_827a9b5121e6c548cd7e21687d4afd20",
+                {
+                    center: [39.5, -98.0],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 4,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_e674567e86a5b31a22d4c411a3b8ca60 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 20, "maxZoom": 20, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abcd", "tms": false}
+            );
+        
+    
+            tile_layer_e674567e86a5b31a22d4c411a3b8ca60.addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            var poly_line_73b187ff0a488ed99958488804e35aec = L.polyline(
+                [[40.6895, -74.1745], [33.6407, -84.4277]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_73b187ff0a488ed99958488804e35aec.bindTooltip(
+                `<div>
+                     EWR->ATL | 4,886 flights | 9.68% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_afca6235019448c5667743086d4c1fe8 = L.polyline(
+                [[40.6895, -74.1745], [30.1975, -97.6664]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_afca6235019448c5667743086d4c1fe8.bindTooltip(
+                `<div>
+                     EWR->AUS | 959 flights | 5.94% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_0a8ad04271b2d24cdd0cf182dd1355b7 = L.polyline(
+                [[40.6895, -74.1745], [36.1263, -86.6774]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_0a8ad04271b2d24cdd0cf182dd1355b7.bindTooltip(
+                `<div>
+                     EWR->BNA | 2,246 flights | 10.77% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_cf28f664f079c191e7e9067f16f83f61 = L.polyline(
+                [[40.6895, -74.1745], [42.3656, -71.0096]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_cf28f664f079c191e7e9067f16f83f61.bindTooltip(
+                `<div>
+                     EWR->BOS | 5,249 flights | 8.4% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_f9ab236a9c90ee5505431ebd96990862 = L.polyline(
+                [[40.6895, -74.1745], [18.4949, -67.1294]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_f9ab236a9c90ee5505431ebd96990862.bindTooltip(
+                `<div>
+                     EWR->BQN | 295 flights | 11.19% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_b22e1a6176f49c5fc735a2cf6ce39262 = L.polyline(
+                [[40.6895, -74.1745], [39.1754, -76.6682]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_b22e1a6176f49c5fc735a2cf6ce39262.bindTooltip(
+                `<div>
+                     EWR->BWI | 524 flights | 13.17% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_4fc802f97d2c9f707d4854a927e960a1 = L.polyline(
+                [[40.6895, -74.1745], [41.4117, -81.8498]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_4fc802f97d2c9f707d4854a927e960a1.bindTooltip(
+                `<div>
+                     EWR->CLE | 1,731 flights | 6.64% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_0bb835b1e14f30095bc0a92442bb44db = L.polyline(
+                [[40.6895, -74.1745], [35.214, -80.9431]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_0bb835b1e14f30095bc0a92442bb44db.bindTooltip(
+                `<div>
+                     EWR->CLT | 4,898 flights | 7.23% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_070a0ad499452af0a03ee9535fa71b33 = L.polyline(
+                [[40.6895, -74.1745], [39.998, -82.8919]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_070a0ad499452af0a03ee9535fa71b33.bindTooltip(
+                `<div>
+                     EWR->CMH | 686 flights | 8.75% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_292d84329a7de0d8ffbd60e286ac54a4 = L.polyline(
+                [[40.6895, -74.1745], [39.0489, -84.6678]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_292d84329a7de0d8ffbd60e286ac54a4.bindTooltip(
+                `<div>
+                     EWR->CVG | 2,517 flights | 12.36% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_b62395340d2b4ed5e68ef52e5234aabc = L.polyline(
+                [[40.6895, -74.1745], [39.8561, -104.674]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_b62395340d2b4ed5e68ef52e5234aabc.bindTooltip(
+                `<div>
+                     EWR->DEN | 2,829 flights | 8.52% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_de96c00a2e2042eb2e43b0fd4137d062 = L.polyline(
+                [[40.6895, -74.1745], [32.8998, -97.0403]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_de96c00a2e2042eb2e43b0fd4137d062.bindTooltip(
+                `<div>
+                     EWR->DFW | 3,035 flights | 8.8% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_59eb22fab43f86bcd474fc89334ee251 = L.polyline(
+                [[40.6895, -74.1745], [42.2124, -83.3534]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_59eb22fab43f86bcd474fc89334ee251.bindTooltip(
+                `<div>
+                     EWR->DTW | 3,015 flights | 11.18% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_ce9cec866f7a926847895d8f9e955fe4 = L.polyline(
+                [[40.6895, -74.1745], [26.0726, -80.1527]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_ce9cec866f7a926847895d8f9e955fe4.bindTooltip(
+                `<div>
+                     EWR->FLL | 3,753 flights | 8.13% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_9eb83c862eb527e58f1c6d69eded7319 = L.polyline(
+                [[40.6895, -74.1745], [21.3187, -157.922]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_9eb83c862eb527e58f1c6d69eded7319.bindTooltip(
+                `<div>
+                     EWR->HNL | 363 flights | 7.44% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_706db5ecb01cf65cec57073cc9db2916 = L.polyline(
+                [[40.6895, -74.1745], [29.6454, -95.2789]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_706db5ecb01cf65cec57073cc9db2916.bindTooltip(
+                `<div>
+                     EWR->HOU | 953 flights | 9.13% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_52487e842e153f113d27b0dda606af66 = L.polyline(
+                [[40.6895, -74.1745], [38.9531, -77.4565]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_52487e842e153f113d27b0dda606af66.bindTooltip(
+                `<div>
+                     EWR->IAD | 1,203 flights | 12.8% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_bec1c842f09de9ef21160054a6f14814 = L.polyline(
+                [[40.6895, -74.1745], [29.9902, -95.3368]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_bec1c842f09de9ef21160054a6f14814.bindTooltip(
+                `<div>
+                     EWR->IAH | 3,929 flights | 6.36% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_509ac27e549ebdb1556ff0c0ed2fcd2d = L.polyline(
+                [[40.6895, -74.1745], [39.7173, -86.2944]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_509ac27e549ebdb1556ff0c0ed2fcd2d.bindTooltip(
+                `<div>
+                     EWR->IND | 1,243 flights | 9.81% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_d588cd97b4d3f62284c2db90689d2b57 = L.polyline(
+                [[40.6895, -74.1745], [36.084, -115.153]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_d588cd97b4d3f62284c2db90689d2b57.bindTooltip(
+                `<div>
+                     EWR->LAS | 1,994 flights | 5.92% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_314c01e6a0121eac4cb2b89b15450cf9 = L.polyline(
+                [[40.6895, -74.1745], [33.9425, -118.408]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_314c01e6a0121eac4cb2b89b15450cf9.bindTooltip(
+                `<div>
+                     EWR->LAX | 4,876 flights | 6.05% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_8c6cc68c9a38179f2b23fde5a36825d1 = L.polyline(
+                [[40.6895, -74.1745], [28.4312, -81.3081]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_8c6cc68c9a38179f2b23fde5a36825d1.bindTooltip(
+                `<div>
+                     EWR->MCO | 4,900 flights | 6.33% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_db1cdef2bb9204186478e0f9a587d7bb = L.polyline(
+                [[40.6895, -74.1745], [41.7868, -87.7522]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_db1cdef2bb9204186478e0f9a587d7bb.bindTooltip(
+                `<div>
+                     EWR->MDW | 1,998 flights | 10.71% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_9dd2293bd57669f9a33d82396f69b6e4 = L.polyline(
+                [[40.6895, -74.1745], [25.7959, -80.287]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_9dd2293bd57669f9a33d82396f69b6e4.bindTooltip(
+                `<div>
+                     EWR->MIA | 2,612 flights | 6.93% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_2aae24c868cd76bd0b7a2c8a40549d95 = L.polyline(
+                [[40.6895, -74.1745], [42.9472, -87.8966]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_2aae24c868cd76bd0b7a2c8a40549d95.bindTooltip(
+                `<div>
+                     EWR->MKE | 1,064 flights | 15.6% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_cfe1b56b6b7c88b9d1bdc2194c6e335c = L.polyline(
+                [[40.6895, -74.1745], [44.8848, -93.2223]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_cfe1b56b6b7c88b9d1bdc2194c6e335c.bindTooltip(
+                `<div>
+                     EWR->MSP | 2,262 flights | 10.39% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_dd3c020ccb032c49ceff5908b22f7148 = L.polyline(
+                [[40.6895, -74.1745], [29.9934, -90.258]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_dd3c020ccb032c49ceff5908b22f7148.bindTooltip(
+                `<div>
+                     EWR->MSY | 1,127 flights | 12.33% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_5e0b34c4aaede6e10ba78e2558750b26 = L.polyline(
+                [[40.6895, -74.1745], [41.9742, -87.9073]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_5e0b34c4aaede6e10ba78e2558750b26.bindTooltip(
+                `<div>
+                     EWR->ORD | 5,841 flights | 8.59% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_09acf66b4d91d285f8768fa4189ef3b5 = L.polyline(
+                [[40.6895, -74.1745], [26.6832, -80.0956]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_09acf66b4d91d285f8768fa4189ef3b5.bindTooltip(
+                `<div>
+                     EWR->PBI | 2,335 flights | 7.88% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_a949e589fc0b9af74ab627e21bdcb710 = L.polyline(
+                [[40.6895, -74.1745], [45.5887, -122.597]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_a949e589fc0b9af74ab627e21bdcb710.bindTooltip(
+                `<div>
+                     EWR->PDX | 567 flights | 7.94% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_07fdba622901294c15e85308b561dd18 = L.polyline(
+                [[40.6895, -74.1745], [39.8719, -75.2411]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_07fdba622901294c15e85308b561dd18.bindTooltip(
+                `<div>
+                     EWR->PHL | 48 flights | 18.75% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_b1d80323963181e438ff0c3c7e93eff9 = L.polyline(
+                [[40.6895, -74.1745], [33.4373, -112.008]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_b1d80323963181e438ff0c3c7e93eff9.bindTooltip(
+                `<div>
+                     EWR->PHX | 2,688 flights | 6.1% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_1615d2db372059df876106c0e6907851 = L.polyline(
+                [[40.6895, -74.1745], [35.8776, -78.7875]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_1615d2db372059df876106c0e6907851.bindTooltip(
+                `<div>
+                     EWR->RDU | 1,420 flights | 10.42% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_d981b8d4bcc974f603938243cc5209bc = L.polyline(
+                [[40.6895, -74.1745], [26.5362, -81.7552]],
+                {"bubblingMouseEvents": true, "color": "#00cc44", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00cc44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_d981b8d4bcc974f603938243cc5209bc.bindTooltip(
+                `<div>
+                     EWR->RSW | 1,424 flights | 3.72% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_990daa9d6f621579c52a45855fca4e02 = L.polyline(
+                [[40.6895, -74.1745], [32.7338, -117.19]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_990daa9d6f621579c52a45855fca4e02.bindTooltip(
+                `<div>
+                     EWR->SAN | 1,127 flights | 6.83% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_8fc8fa4e41d2e3df6307fae4dcda5b34 = L.polyline(
+                [[40.6895, -74.1745], [47.4502, -122.309]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_8fc8fa4e41d2e3df6307fae4dcda5b34.bindTooltip(
+                `<div>
+                     EWR->SEA | 1,824 flights | 8.28% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_407fde59ce23a7b762785e77c53ab5cb = L.polyline(
+                [[40.6895, -74.1745], [37.6213, -122.379]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_407fde59ce23a7b762785e77c53ab5cb.bindTooltip(
+                `<div>
+                     EWR->SFO | 5,086 flights | 7.71% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_406688155cb8ae2eeffbd86a9f55ec29 = L.polyline(
+                [[40.6895, -74.1745], [18.4373, -66.0041]],
+                {"bubblingMouseEvents": true, "color": "#00cc44", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00cc44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_406688155cb8ae2eeffbd86a9f55ec29.bindTooltip(
+                `<div>
+                     EWR->SJU | 1,064 flights | 3.95% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_c9e043517a6c3cabeda58ade46c8c46f = L.polyline(
+                [[40.6895, -74.1745], [40.7884, -111.977]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_c9e043517a6c3cabeda58ade46c8c46f.bindTooltip(
+                `<div>
+                     EWR->SLC | 352 flights | 9.66% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_15de5ddd231fb9d01cb2757019d14aad = L.polyline(
+                [[40.6895, -74.1745], [33.6762, -117.868]],
+                {"bubblingMouseEvents": true, "color": "#00cc44", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00cc44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_15de5ddd231fb9d01cb2757019d14aad.bindTooltip(
+                `<div>
+                     EWR->SNA | 812 flights | 3.82% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_768cca475c35d2380958d49d1b9f94c9 = L.polyline(
+                [[40.6895, -74.1745], [38.7487, -90.37]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_768cca475c35d2380958d49d1b9f94c9.bindTooltip(
+                `<div>
+                     EWR->STL | 2,381 flights | 12.68% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_56c54772ae125418beeae605a7fb5df4 = L.polyline(
+                [[40.6895, -74.1745], [27.9755, -82.5332]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_56c54772ae125418beeae605a7fb5df4.bindTooltip(
+                `<div>
+                     EWR->TPA | 2,321 flights | 7.24% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_6c150180dba761c95bb40a38db77e3da = L.polyline(
+                [[40.6413, -73.7781], [33.6407, -84.4277]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_6c150180dba761c95bb40a38db77e3da.bindTooltip(
+                `<div>
+                     JFK->ATL | 1,924 flights | 6.08% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_c4d19507750e48afe1347d16aadb1f11 = L.polyline(
+                [[40.6413, -73.7781], [30.1975, -97.6664]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_c4d19507750e48afe1347d16aadb1f11.bindTooltip(
+                `<div>
+                     JFK->AUS | 1,458 flights | 8.92% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_3d29261e7d6d02594c89f879a7b87c22 = L.polyline(
+                [[40.6413, -73.7781], [36.1263, -86.6774]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_3d29261e7d6d02594c89f879a7b87c22.bindTooltip(
+                `<div>
+                     JFK->BNA | 694 flights | 11.38% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_7d1afd753efe7650753858f8c4c876e7 = L.polyline(
+                [[40.6413, -73.7781], [42.3656, -71.0096]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_7d1afd753efe7650753858f8c4c876e7.bindTooltip(
+                `<div>
+                     JFK->BOS | 5,777 flights | 8.17% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_740cfb403ae4ade7b7e40df345000d37 = L.polyline(
+                [[40.6413, -73.7781], [18.4949, -67.1294]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_740cfb403ae4ade7b7e40df345000d37.bindTooltip(
+                `<div>
+                     JFK->BQN | 595 flights | 5.21% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_a37e53779d9a9704adb0b45a55c07c1b = L.polyline(
+                [[40.6413, -73.7781], [39.1754, -76.6682]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_a37e53779d9a9704adb0b45a55c07c1b.bindTooltip(
+                `<div>
+                     JFK->BWI | 1,149 flights | 10.01% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_d639163a52b022aafff5875734c4bb08 = L.polyline(
+                [[40.6413, -73.7781], [41.4117, -81.8498]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_d639163a52b022aafff5875734c4bb08.bindTooltip(
+                `<div>
+                     JFK->CLE | 667 flights | 13.04% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_8e5b92e373447f5327445d1fda4f0b4e = L.polyline(
+                [[40.6413, -73.7781], [35.214, -80.9431]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_8e5b92e373447f5327445d1fda4f0b4e.bindTooltip(
+                `<div>
+                     JFK->CLT | 2,823 flights | 5.24% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_2ff8176307b563f1f7dbdd213516eac9 = L.polyline(
+                [[40.6413, -73.7781], [39.998, -82.8919]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_2ff8176307b563f1f7dbdd213516eac9.bindTooltip(
+                `<div>
+                     JFK->CMH | 705 flights | 13.48% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_4800a46cd4abfdaa691cbdfbe9d8a863 = L.polyline(
+                [[40.6413, -73.7781], [39.0489, -84.6678]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_4800a46cd4abfdaa691cbdfbe9d8a863.bindTooltip(
+                `<div>
+                     JFK->CVG | 952 flights | 16.81% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_cc906cc9bf8542c2211df779b658c1a6 = L.polyline(
+                [[40.6413, -73.7781], [39.8561, -104.674]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_cc906cc9bf8542c2211df779b658c1a6.bindTooltip(
+                `<div>
+                     JFK->DEN | 699 flights | 12.45% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_8930709164481ffe99e11935f6f4588c = L.polyline(
+                [[40.6413, -73.7781], [32.8998, -97.0403]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_8930709164481ffe99e11935f6f4588c.bindTooltip(
+                `<div>
+                     JFK->DFW | 707 flights | 10.75% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_c6b5f4fb2a902fb2f6cdf22f81da609f = L.polyline(
+                [[40.6413, -73.7781], [42.2124, -83.3534]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_c6b5f4fb2a902fb2f6cdf22f81da609f.bindTooltip(
+                `<div>
+                     JFK->DTW | 1,116 flights | 9.68% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_b415e9a1311915084f702cb0e722a63e = L.polyline(
+                [[40.6413, -73.7781], [26.0726, -80.1527]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_b415e9a1311915084f702cb0e722a63e.bindTooltip(
+                `<div>
+                     JFK->FLL | 4,219 flights | 6.97% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_3e9e774dbf2c59f8743befa05c9ee02d = L.polyline(
+                [[40.6413, -73.7781], [21.3187, -157.922]],
+                {"bubblingMouseEvents": true, "color": "#00cc44", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00cc44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_3e9e774dbf2c59f8743befa05c9ee02d.bindTooltip(
+                `<div>
+                     JFK->HNL | 342 flights | 2.92% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_10d58117e02100f567e94268d7c91db6 = L.polyline(
+                [[40.6413, -73.7781], [29.6454, -95.2789]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_10d58117e02100f567e94268d7c91db6.bindTooltip(
+                `<div>
+                     JFK->HOU | 711 flights | 7.31% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_4957300f1aa8a76c114faa455295133a = L.polyline(
+                [[40.6413, -73.7781], [38.9531, -77.4565]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_4957300f1aa8a76c114faa455295133a.bindTooltip(
+                `<div>
+                     JFK->IAD | 2,522 flights | 10.82% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_e2b138871a5220b83eaa321ca2c60581 = L.polyline(
+                [[40.6413, -73.7781], [29.9902, -95.3368]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_e2b138871a5220b83eaa321ca2c60581.bindTooltip(
+                `<div>
+                     JFK->IAH | 271 flights | 8.49% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_f9d706e0ca95894bf6fe8906aa4309af = L.polyline(
+                [[40.6413, -73.7781], [39.7173, -86.2944]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_f9d706e0ca95894bf6fe8906aa4309af.bindTooltip(
+                `<div>
+                     JFK->IND | 661 flights | 9.08% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_75b01766e84593aa4216d5b631fff130 = L.polyline(
+                [[40.6413, -73.7781], [36.084, -115.153]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_75b01766e84593aa4216d5b631fff130.bindTooltip(
+                `<div>
+                     JFK->LAS | 3,966 flights | 5.5% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_86d596f464b94c3048483d209e3b3322 = L.polyline(
+                [[40.6413, -73.7781], [33.9425, -118.408]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_86d596f464b94c3048483d209e3b3322.bindTooltip(
+                `<div>
+                     JFK->LAX | 11,182 flights | 5.43% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_8b04a9a7d0b0e4e4987cf9f5800a3923 = L.polyline(
+                [[40.6413, -73.7781], [28.4312, -81.3081]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_8b04a9a7d0b0e4e4987cf9f5800a3923.bindTooltip(
+                `<div>
+                     JFK->MCO | 5,433 flights | 6.44% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_7e8bfacb42b6b6d6fda1fd73b5ec01ae = L.polyline(
+                [[40.6413, -73.7781], [25.7959, -80.287]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_7e8bfacb42b6b6d6fda1fd73b5ec01ae.bindTooltip(
+                `<div>
+                     JFK->MIA | 3,291 flights | 5.8% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_0bccb1d11ad36a3144dd3facf58f597f = L.polyline(
+                [[40.6413, -73.7781], [42.9472, -87.8966]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_0bccb1d11ad36a3144dd3facf58f597f.bindTooltip(
+                `<div>
+                     JFK->MKE | 172 flights | 11.63% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_9a395c8e1d6c43c2692f0a6387d07417 = L.polyline(
+                [[40.6413, -73.7781], [44.8848, -93.2223]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_9a395c8e1d6c43c2692f0a6387d07417.bindTooltip(
+                `<div>
+                     JFK->MSP | 1,054 flights | 12.52% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_efe654012e093c15841b86e8d4ad87d9 = L.polyline(
+                [[40.6413, -73.7781], [29.9934, -90.258]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_efe654012e093c15841b86e8d4ad87d9.bindTooltip(
+                `<div>
+                     JFK->MSY | 1,595 flights | 9.78% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_0dec35b5393b6ff885c979c1f45d6585 = L.polyline(
+                [[40.6413, -73.7781], [37.7213, -122.221]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_0dec35b5393b6ff885c979c1f45d6585.bindTooltip(
+                `<div>
+                     JFK->OAK | 311 flights | 9.65% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_61fab89a8362c8b06aa87b90521fdc14 = L.polyline(
+                [[40.6413, -73.7781], [41.9742, -87.9073]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_61fab89a8362c8b06aa87b90521fdc14.bindTooltip(
+                `<div>
+                     JFK->ORD | 2,237 flights | 14.3% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_f049b19a5e8b29227fbc3c44d7a9a639 = L.polyline(
+                [[40.6413, -73.7781], [26.6832, -80.0956]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_f049b19a5e8b29227fbc3c44d7a9a639.bindTooltip(
+                `<div>
+                     JFK->PBI | 1,725 flights | 9.16% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_f38d671008b8425869643b27d32b2939 = L.polyline(
+                [[40.6413, -73.7781], [45.5887, -122.597]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_f38d671008b8425869643b27d32b2939.bindTooltip(
+                `<div>
+                     JFK->PDX | 781 flights | 8.19% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_5cb3b4aa0064a5d0fe162970223a2aa4 = L.polyline(
+                [[40.6413, -73.7781], [39.8719, -75.2411]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_5cb3b4aa0064a5d0fe162970223a2aa4.bindTooltip(
+                `<div>
+                     JFK->PHL | 895 flights | 11.84% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_c8ef9806564d02802b7fe844f1f22f59 = L.polyline(
+                [[40.6413, -73.7781], [33.4373, -112.008]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_c8ef9806564d02802b7fe844f1f22f59.bindTooltip(
+                `<div>
+                     JFK->PHX | 1,922 flights | 5.67% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_3c444e23b188882d8d78016eb9a5e05d = L.polyline(
+                [[40.6413, -73.7781], [35.8776, -78.7875]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_3c444e23b188882d8d78016eb9a5e05d.bindTooltip(
+                `<div>
+                     JFK->RDU | 2,987 flights | 10.14% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_5ecbb87edd95aed904b9519351c27722 = L.polyline(
+                [[40.6413, -73.7781], [26.5362, -81.7552]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_5ecbb87edd95aed904b9519351c27722.bindTooltip(
+                `<div>
+                     JFK->RSW | 1,328 flights | 6.55% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_0e5547d755604e112bc3193aa5456e5e = L.polyline(
+                [[40.6413, -73.7781], [32.7338, -117.19]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_0e5547d755604e112bc3193aa5456e5e.bindTooltip(
+                `<div>
+                     JFK->SAN | 1,592 flights | 6.16% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_6d5ca112528399c57d8fa0f1e9fc8522 = L.polyline(
+                [[40.6413, -73.7781], [47.4502, -122.309]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_6d5ca112528399c57d8fa0f1e9fc8522.bindTooltip(
+                `<div>
+                     JFK->SEA | 2,079 flights | 5.05% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_331a731ba76551e41f349dd4a1cf1bd5 = L.polyline(
+                [[40.6413, -73.7781], [37.6213, -122.379]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_331a731ba76551e41f349dd4a1cf1bd5.bindTooltip(
+                `<div>
+                     JFK->SFO | 8,126 flights | 7.49% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_9eb55c13e2f4bc07dcbece15cb5b6718 = L.polyline(
+                [[40.6413, -73.7781], [18.4373, -66.0041]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_9eb55c13e2f4bc07dcbece15cb5b6718.bindTooltip(
+                `<div>
+                     JFK->SJU | 4,727 flights | 6.45% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_cc11871fbbb1d4772d43c03eea249166 = L.polyline(
+                [[40.6413, -73.7781], [40.7884, -111.977]],
+                {"bubblingMouseEvents": true, "color": "#00cc44", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00cc44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_cc11871fbbb1d4772d43c03eea249166.bindTooltip(
+                `<div>
+                     JFK->SLC | 2,106 flights | 4.46% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_805a69388aad5d65da1192db15c9bdec = L.polyline(
+                [[40.6413, -73.7781], [38.6954, -121.591]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_805a69388aad5d65da1192db15c9bdec.bindTooltip(
+                `<div>
+                     JFK->SMF | 282 flights | 9.22% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_994558a1d74b3a068b5a9145bd36e355 = L.polyline(
+                [[40.6413, -73.7781], [27.9755, -82.5332]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_994558a1d74b3a068b5a9145bd36e355.bindTooltip(
+                `<div>
+                     JFK->TPA | 2,954 flights | 7.48% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_765538b090685fc73e87e52f427d4b23 = L.polyline(
+                [[40.7772, -73.8726], [33.6407, -84.4277]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_765538b090685fc73e87e52f427d4b23.bindTooltip(
+                `<div>
+                     LGA->ATL | 10,063 flights | 7.13% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_a98149ec5cbd78f4f8ea51dc87fb5765 = L.polyline(
+                [[40.7772, -73.8726], [36.1263, -86.6774]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_a98149ec5cbd78f4f8ea51dc87fb5765.bindTooltip(
+                `<div>
+                     LGA->BNA | 3,151 flights | 9.65% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_8a09ce0c9c66d93060294e5b5e9825ef = L.polyline(
+                [[40.7772, -73.8726], [42.3656, -71.0096]],
+                {"bubblingMouseEvents": true, "color": "#00cc44", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00cc44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_8a09ce0c9c66d93060294e5b5e9825ef.bindTooltip(
+                `<div>
+                     LGA->BOS | 4,002 flights | 2.37% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_5375753000cfa4866c7169214c293cf6 = L.polyline(
+                [[40.7772, -73.8726], [41.4117, -81.8498]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_5375753000cfa4866c7169214c293cf6.bindTooltip(
+                `<div>
+                     LGA->CLE | 2,001 flights | 10.09% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_696355c4275ad1e08c18b274020f6f0d = L.polyline(
+                [[40.7772, -73.8726], [35.214, -80.9431]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_696355c4275ad1e08c18b274020f6f0d.bindTooltip(
+                `<div>
+                     LGA->CLT | 5,963 flights | 6.59% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_6451b21c34cd30d55e0e903bd6149d4c = L.polyline(
+                [[40.7772, -73.8726], [39.998, -82.8919]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_6451b21c34cd30d55e0e903bd6149d4c.bindTooltip(
+                `<div>
+                     LGA->CMH | 1,936 flights | 7.44% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_a5be187ca130b1be599492b5c0ca99dd = L.polyline(
+                [[40.7772, -73.8726], [39.0489, -84.6678]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_a5be187ca130b1be599492b5c0ca99dd.bindTooltip(
+                `<div>
+                     LGA->CVG | 260 flights | 10.0% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_961d96300fef4dbf79b1cf6d8e6e7ccd = L.polyline(
+                [[40.7772, -73.8726], [39.8561, -104.674]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_961d96300fef4dbf79b1cf6d8e6e7ccd.bindTooltip(
+                `<div>
+                     LGA->DEN | 3,669 flights | 7.09% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_6dbcf7f40320e3915cfd6353985cda8c = L.polyline(
+                [[40.7772, -73.8726], [32.8998, -97.0403]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_6dbcf7f40320e3915cfd6353985cda8c.bindTooltip(
+                `<div>
+                     LGA->DFW | 4,711 flights | 5.58% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_640755abe92a7c6ac8b61acad9e78ea9 = L.polyline(
+                [[40.7772, -73.8726], [42.2124, -83.3534]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_640755abe92a7c6ac8b61acad9e78ea9.bindTooltip(
+                `<div>
+                     LGA->DTW | 4,910 flights | 5.85% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_35e1561c48c7be51c6cd2283ec0ca062 = L.polyline(
+                [[40.7772, -73.8726], [26.0726, -80.1527]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_35e1561c48c7be51c6cd2283ec0ca062.bindTooltip(
+                `<div>
+                     LGA->FLL | 3,958 flights | 8.89% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_3b23860e4b4554e1fb5f7045aa2d5c4c = L.polyline(
+                [[40.7772, -73.8726], [29.6454, -95.2789]],
+                {"bubblingMouseEvents": true, "color": "#00cc44", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00cc44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_3b23860e4b4554e1fb5f7045aa2d5c4c.bindTooltip(
+                `<div>
+                     LGA->HOU | 424 flights | 4.48% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_f51aa7446708d7f8e3ae1f7c1a1bf87a = L.polyline(
+                [[40.7772, -73.8726], [38.9531, -77.4565]],
+                {"bubblingMouseEvents": true, "color": "#ff5500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff5500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_f51aa7446708d7f8e3ae1f7c1a1bf87a.bindTooltip(
+                `<div>
+                     LGA->IAD | 1,659 flights | 12.36% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_0f8a7731de697a18c5237696567d8501 = L.polyline(
+                [[40.7772, -73.8726], [29.9902, -95.3368]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_0f8a7731de697a18c5237696567d8501.bindTooltip(
+                `<div>
+                     LGA->IAH | 2,896 flights | 5.7% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_9b30e0aec065cf1f2c7e946ae4f461fa = L.polyline(
+                [[40.7772, -73.8726], [39.7173, -86.2944]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_9b30e0aec065cf1f2c7e946ae4f461fa.bindTooltip(
+                `<div>
+                     LGA->IND | 82 flights | 6.1% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_ab3fce8ca6682ed10ff3c3bcff951439 = L.polyline(
+                [[40.7772, -73.8726], [28.4312, -81.3081]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_ab3fce8ca6682ed10ff3c3bcff951439.bindTooltip(
+                `<div>
+                     LGA->MCO | 3,646 flights | 8.34% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_c8dfa7815c8a113527cb3a6d9a6a55ec = L.polyline(
+                [[40.7772, -73.8726], [41.7868, -87.7522]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_c8dfa7815c8a113527cb3a6d9a6a55ec.bindTooltip(
+                `<div>
+                     LGA->MDW | 2,042 flights | 9.75% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_847e750566aa49d58f6efa1019dc7b57 = L.polyline(
+                [[40.7772, -73.8726], [25.7959, -80.287]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_847e750566aa49d58f6efa1019dc7b57.bindTooltip(
+                `<div>
+                     LGA->MIA | 5,722 flights | 5.4% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_07fd4916b613725b71dccfeb8163004b = L.polyline(
+                [[40.7772, -73.8726], [42.9472, -87.8966]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_07fd4916b613725b71dccfeb8163004b.bindTooltip(
+                `<div>
+                     LGA->MKE | 1,480 flights | 7.64% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_26924e7f65231c42fd8c54e05dc188b6 = L.polyline(
+                [[40.7772, -73.8726], [44.8848, -93.2223]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_26924e7f65231c42fd8c54e05dc188b6.bindTooltip(
+                `<div>
+                     LGA->MSP | 3,626 flights | 6.26% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_3a7387da31ed3996cdb1f1813f13b2db = L.polyline(
+                [[40.7772, -73.8726], [29.9934, -90.258]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_3a7387da31ed3996cdb1f1813f13b2db.bindTooltip(
+                `<div>
+                     LGA->MSY | 1,000 flights | 6.5% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_6a8129f4d411f9b337acb8a21970fa47 = L.polyline(
+                [[40.7772, -73.8726], [41.9742, -87.9073]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_6a8129f4d411f9b337acb8a21970fa47.bindTooltip(
+                `<div>
+                     LGA->ORD | 8,529 flights | 7.97% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_341bd0687de948f63d21e45d234286e8 = L.polyline(
+                [[40.7772, -73.8726], [26.6832, -80.0956]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_341bd0687de948f63d21e45d234286e8.bindTooltip(
+                `<div>
+                     LGA->PBI | 2,433 flights | 6.78% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_a7bc467d06244f9a6917f62cb51ff393 = L.polyline(
+                [[40.7772, -73.8726], [39.8719, -75.2411]],
+                {"bubblingMouseEvents": true, "color": "#00cc44", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00cc44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_a7bc467d06244f9a6917f62cb51ff393.bindTooltip(
+                `<div>
+                     LGA->PHL | 598 flights | 2.84% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_47436d59da218cee0bc569dfe777bfb3 = L.polyline(
+                [[40.7772, -73.8726], [35.8776, -78.7875]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_47436d59da218cee0bc569dfe777bfb3.bindTooltip(
+                `<div>
+                     LGA->RDU | 3,378 flights | 7.13% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_f0ba77218b07b98d233d4df3c5e4ca55 = L.polyline(
+                [[40.7772, -73.8726], [26.5362, -81.7552]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_f0ba77218b07b98d233d4df3c5e4ca55.bindTooltip(
+                `<div>
+                     LGA->RSW | 754 flights | 6.23% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_0f9c8a6d8921b15bdb0a96b6b18336c3 = L.polyline(
+                [[40.7772, -73.8726], [38.7487, -90.37]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_0f9c8a6d8921b15bdb0a96b6b18336c3.bindTooltip(
+                `<div>
+                     LGA->STL | 1,771 flights | 6.21% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_5765069a22d900e26027ee62bed2bf45 = L.polyline(
+                [[40.7772, -73.8726], [27.9755, -82.5332]],
+                {"bubblingMouseEvents": true, "color": "#ffaa00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ffaa00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            poly_line_5765069a22d900e26027ee62bed2bf45.bindTooltip(
+                `<div>
+                     LGA->TPA | 2,129 flights | 7.7% fail
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_cluster_22bf41de9a42c344a025def6d0443c32 = L.markerClusterGroup(
+                {}
+            );
+        
+    
+            var marker_10d006e44f312c13cf934257a653f4c9 = L.marker(
+                [40.6895, -74.1745],
+                {}
+            ).addTo(marker_cluster_22bf41de9a42c344a025def6d0443c32);
+        
+    
+            var icon_70381717dc73296cf8c596fb397a4df8 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "plane", "iconColor": "white", "markerColor": "blue", "prefix": "fa"}
+            );
+            marker_10d006e44f312c13cf934257a653f4c9.setIcon(icon_70381717dc73296cf8c596fb397a4df8);
+        
+    
+        var popup_a1fb288b6256738a51c980efe5712577 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_cfb3cbe6112ed877db95e40eb57e4f40 = $(`<div id="html_cfb3cbe6112ed877db95e40eb57e4f40" style="width: 100.0%; height: 100.0%;">EWR — 8.37% failure rate</div>`)[0];
+                popup_a1fb288b6256738a51c980efe5712577.setContent(html_cfb3cbe6112ed877db95e40eb57e4f40);
+            
+        
+
+        marker_10d006e44f312c13cf934257a653f4c9.bindPopup(popup_a1fb288b6256738a51c980efe5712577)
+        ;
+
+        
+    
+    
+            var marker_9fd410c831d0205acbe29f10814ae0e8 = L.marker(
+                [40.6413, -73.7781],
+                {}
+            ).addTo(marker_cluster_22bf41de9a42c344a025def6d0443c32);
+        
+    
+            var icon_0a7bea04a155e67e7176ab70fe1455d0 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "plane", "iconColor": "white", "markerColor": "blue", "prefix": "fa"}
+            );
+            marker_9fd410c831d0205acbe29f10814ae0e8.setIcon(icon_0a7bea04a155e67e7176ab70fe1455d0);
+        
+    
+        var popup_6e2e21892c4f0a0c6f5bb5cca1d2ff3b = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_5552a97183748e180776b664057e0f61 = $(`<div id="html_5552a97183748e180776b664057e0f61" style="width: 100.0%; height: 100.0%;">JFK — 7.58% failure rate</div>`)[0];
+                popup_6e2e21892c4f0a0c6f5bb5cca1d2ff3b.setContent(html_5552a97183748e180776b664057e0f61);
+            
+        
+
+        marker_9fd410c831d0205acbe29f10814ae0e8.bindPopup(popup_6e2e21892c4f0a0c6f5bb5cca1d2ff3b)
+        ;
+
+        
+    
+    
+            var marker_cf870f17d035faba8e4c6d5daf7206fa = L.marker(
+                [40.7772, -73.8726],
+                {}
+            ).addTo(marker_cluster_22bf41de9a42c344a025def6d0443c32);
+        
+    
+            var icon_8eb87e8a651afd245fb0b9d9d9f33d14 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "plane", "iconColor": "white", "markerColor": "blue", "prefix": "fa"}
+            );
+            marker_cf870f17d035faba8e4c6d5daf7206fa.setIcon(icon_8eb87e8a651afd245fb0b9d9d9f33d14);
+        
+    
+        var popup_26dc59f2ee235939a4a966ba6ef75a87 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_4d0f990adbdeadc711ba05bc55e3b556 = $(`<div id="html_4d0f990adbdeadc711ba05bc55e3b556" style="width: 100.0%; height: 100.0%;">LGA — 7.0% failure rate</div>`)[0];
+                popup_26dc59f2ee235939a4a966ba6ef75a87.setContent(html_4d0f990adbdeadc711ba05bc55e3b556);
+            
+        
+
+        marker_cf870f17d035faba8e4c6d5daf7206fa.bindPopup(popup_26dc59f2ee235939a4a966ba6ef75a87)
+        ;
+
+        
+    
+    
+            marker_cluster_22bf41de9a42c344a025def6d0443c32.addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+        
+    
+            var layer_control_eacf8db67b090b12a3d3a2af9fadd0c2_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_e674567e86a5b31a22d4c411a3b8ca60,
+                },
+                overlays :  {
+                    "Airports" : marker_cluster_22bf41de9a42c344a025def6d0443c32,
+                },
+            };
+            let layer_control_eacf8db67b090b12a3d3a2af9fadd0c2 = L.control.layers(
+                layer_control_eacf8db67b090b12a3d3a2af9fadd0c2_layers.base_layers,
+                layer_control_eacf8db67b090b12a3d3a2af9fadd0c2_layers.overlays,
+                {"autoZIndex": true, "collapsed": true, "position": "topright"}
+            ).addTo(map_827a9b5121e6c548cd7e21687d4afd20);
+
+        
+</script>
+</html>

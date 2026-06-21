@@ -1,0 +1,59 @@
+Query:
+SELECT
+        f.carrier,
+        dc.name,
+        COUNT(*)                                           AS total_missions,
+        ROUND(AVG(f.is_on_time)       * 100, 2)            AS on_time_pct,
+        ROUND(AVG(f.is_cancelled)     * 100, 2)            AS abort_pct,
+        ROUND(AVG(f.is_failure)       * 100, 2)            AS failure_pct,
+        ROUND(AVG(f.dep_delay),       1)                   AS avg_dep_delay,
+        ROUND(AVG(f.arr_delay),       1)                   AS avg_arr_delay,
+        ROUND(AVG(f.speed_mph),       1)                   AS avg_speed,
+        ROUND(AVG(f.efficiency_score),2)                   AS avg_efficiency,
+        COUNT(DISTINCT f.tailnum)                         AS fleet_size,
+        COUNT(DISTINCT f.route)                            AS routes_served,
+        -- Incident rate per 1,000 missions
+        ROUND(SUM(CASE WHEN f.is_cancelled=1 OR f.dep_delay>120 THEN 1 ELSE 0 END)
+              * 1000.0 / COUNT(*), 2)                      AS incidents_per_1000
+    FROM flights f
+    JOIN dim_carriers dc ON f.carrier = dc.carrier
+    GROUP BY f.carrier, dc.name
+)
+SELECT
+    *,
+    RANK() OVER (ORDER BY on_time_pct     DESC)  AS reliability_rank,
+    RANK() OVER (ORDER BY failure_pct     ASC)   AS safety_rank,
+    RANK() OVER (ORDER BY avg_dep_delay   ASC)   AS punctuality_rank,
+    RANK() OVER (ORDER BY incidents_per_1000 ASC) AS incident_rank
+FROM carrier_stats
+ORDER BY reliability_rank;
+
+Error:
+Execution failed on sql 'SELECT
+        f.carrier,
+        dc.name,
+        COUNT(*)                                           AS total_missions,
+        ROUND(AVG(f.is_on_time)       * 100, 2)            AS on_time_pct,
+        ROUND(AVG(f.is_cancelled)     * 100, 2)            AS abort_pct,
+        ROUND(AVG(f.is_failure)       * 100, 2)            AS failure_pct,
+        ROUND(AVG(f.dep_delay),       1)                   AS avg_dep_delay,
+        ROUND(AVG(f.arr_delay),       1)                   AS avg_arr_delay,
+        ROUND(AVG(f.speed_mph),       1)                   AS avg_speed,
+        ROUND(AVG(f.efficiency_score),2)                   AS avg_efficiency,
+        COUNT(DISTINCT f.tailnum)                         AS fleet_size,
+        COUNT(DISTINCT f.route)                            AS routes_served,
+        -- Incident rate per 1,000 missions
+        ROUND(SUM(CASE WHEN f.is_cancelled=1 OR f.dep_delay>120 THEN 1 ELSE 0 END)
+              * 1000.0 / COUNT(*), 2)                      AS incidents_per_1000
+    FROM flights f
+    JOIN dim_carriers dc ON f.carrier = dc.carrier
+    GROUP BY f.carrier, dc.name
+)
+SELECT
+    *,
+    RANK() OVER (ORDER BY on_time_pct     DESC)  AS reliability_rank,
+    RANK() OVER (ORDER BY failure_pct     ASC)   AS safety_rank,
+    RANK() OVER (ORDER BY avg_dep_delay   ASC)   AS punctuality_rank,
+    RANK() OVER (ORDER BY incidents_per_1000 ASC) AS incident_rank
+FROM carrier_stats
+ORDER BY reliability_rank;': near ")": syntax error

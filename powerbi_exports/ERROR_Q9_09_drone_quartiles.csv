@@ -1,0 +1,41 @@
+Query:
+SELECT
+        tailnum, carrier,
+        COUNT(*)                              AS missions,
+        ROUND(AVG(speed_mph),       1)        AS avg_speed,
+        ROUND(AVG(efficiency_score),2)        AS avg_efficiency,
+        ROUND(AVG(arr_delay),       1)        AS avg_arr_delay,
+        ROUND(AVG(is_on_time)*100,  2)        AS on_time_pct,
+        ROUND(AVG(is_failure)*100,  2)        AS failure_pct
+    FROM flights
+    WHERE tailnum IS NOT NULL
+    GROUP BY tailnum, carrier
+    HAVING missions >= 20
+)
+SELECT *,
+    NTILE(4) OVER (ORDER BY avg_efficiency DESC) AS efficiency_quartile,
+    NTILE(4) OVER (ORDER BY failure_pct    ASC)  AS safety_quartile
+FROM plane_perf
+ORDER BY avg_efficiency DESC
+LIMIT 60;
+
+Error:
+Execution failed on sql 'SELECT
+        tailnum, carrier,
+        COUNT(*)                              AS missions,
+        ROUND(AVG(speed_mph),       1)        AS avg_speed,
+        ROUND(AVG(efficiency_score),2)        AS avg_efficiency,
+        ROUND(AVG(arr_delay),       1)        AS avg_arr_delay,
+        ROUND(AVG(is_on_time)*100,  2)        AS on_time_pct,
+        ROUND(AVG(is_failure)*100,  2)        AS failure_pct
+    FROM flights
+    WHERE tailnum IS NOT NULL
+    GROUP BY tailnum, carrier
+    HAVING missions >= 20
+)
+SELECT *,
+    NTILE(4) OVER (ORDER BY avg_efficiency DESC) AS efficiency_quartile,
+    NTILE(4) OVER (ORDER BY failure_pct    ASC)  AS safety_quartile
+FROM plane_perf
+ORDER BY avg_efficiency DESC
+LIMIT 60;': near ")": syntax error

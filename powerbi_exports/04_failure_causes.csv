@@ -1,0 +1,6 @@
+error_severity,flight_count,pct_of_total,avg_dep_delay,avg_arr_delay,planes_affected,carriers_affected
+CRITICAL_FAILURE,3850,1.17,248.5,243.9,1886,15
+SEVERE_ANOMALY,22575,6.88,100.5,97.8,3262,16
+MODERATE_ANOMALY,44099,13.44,32.7,28.4,3581,16
+MINOR_ANOMALY,57597,17.56,6.3,0.7,3723,16
+NOMINAL,199942,60.95,-4.5,-10.9,3924,16

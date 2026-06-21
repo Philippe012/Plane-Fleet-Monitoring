@@ -1,0 +1,39 @@
+Query:
+SELECT
+        month, month_name,
+        COUNT(*)                             AS flights,
+        ROUND(AVG(is_on_time)   * 100, 2)    AS on_time_pct,
+        ROUND(AVG(is_cancelled) * 100, 2)    AS abort_pct,
+        ROUND(AVG(is_failure)   * 100, 2)    AS failure_pct,
+        ROUND(AVG(dep_delay),   1)           AS avg_dep_delay
+    FROM flights
+    GROUP BY month, month_name
+)
+SELECT
+    month, month_name, flights,
+    on_time_pct, abort_pct, failure_pct, avg_dep_delay,
+    ROUND(AVG(on_time_pct)   OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS on_time_3m_avg,
+    ROUND(AVG(failure_pct)   OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS failure_3m_avg,
+    ROUND(AVG(avg_dep_delay) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS delay_3m_avg,
+    SUM(flights)             OVER (ORDER BY month ROWS UNBOUNDED PRECEDING)                      AS cumulative_flights
+FROM monthly ORDER BY month;
+
+Error:
+Execution failed on sql 'SELECT
+        month, month_name,
+        COUNT(*)                             AS flights,
+        ROUND(AVG(is_on_time)   * 100, 2)    AS on_time_pct,
+        ROUND(AVG(is_cancelled) * 100, 2)    AS abort_pct,
+        ROUND(AVG(is_failure)   * 100, 2)    AS failure_pct,
+        ROUND(AVG(dep_delay),   1)           AS avg_dep_delay
+    FROM flights
+    GROUP BY month, month_name
+)
+SELECT
+    month, month_name, flights,
+    on_time_pct, abort_pct, failure_pct, avg_dep_delay,
+    ROUND(AVG(on_time_pct)   OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS on_time_3m_avg,
+    ROUND(AVG(failure_pct)   OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS failure_3m_avg,
+    ROUND(AVG(avg_dep_delay) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS delay_3m_avg,
+    SUM(flights)             OVER (ORDER BY month ROWS UNBOUNDED PRECEDING)                      AS cumulative_flights
+FROM monthly ORDER BY month;': near ")": syntax error

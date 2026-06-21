@@ -1,0 +1,25 @@
+Query:
+f.carrier,
+    dc.name,
+    COUNT(*)                                                             AS total_missions,
+    SUM(CASE WHEN f.is_cancelled=1 OR f.dep_delay>120 THEN 1 ELSE 0 END) AS incidents,
+    ROUND(SUM(CASE WHEN f.is_cancelled=1 OR f.dep_delay>120 THEN 1 ELSE 0 END)
+          * 1000.0 / COUNT(*), 2)                                        AS incidents_per_1000,
+    ROUND(AVG(f.is_on_time) * 100, 2)                                    AS on_time_pct
+FROM flights f
+JOIN dim_carriers dc ON f.carrier = dc.carrier
+GROUP BY f.carrier, dc.name
+ORDER BY incidents_per_1000 DESC;
+
+Error:
+Execution failed on sql 'f.carrier,
+    dc.name,
+    COUNT(*)                                                             AS total_missions,
+    SUM(CASE WHEN f.is_cancelled=1 OR f.dep_delay>120 THEN 1 ELSE 0 END) AS incidents,
+    ROUND(SUM(CASE WHEN f.is_cancelled=1 OR f.dep_delay>120 THEN 1 ELSE 0 END)
+          * 1000.0 / COUNT(*), 2)                                        AS incidents_per_1000,
+    ROUND(AVG(f.is_on_time) * 100, 2)                                    AS on_time_pct
+FROM flights f
+JOIN dim_carriers dc ON f.carrier = dc.carrier
+GROUP BY f.carrier, dc.name
+ORDER BY incidents_per_1000 DESC;': near "f": syntax error

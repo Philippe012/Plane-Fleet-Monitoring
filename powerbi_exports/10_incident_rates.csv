@@ -1,0 +1,17 @@
+carrier,name,total_missions,incidents,incidents_per_1000,on_time_pct
+OO,SkyWest Airlines Inc.,29,2,68.97,75.86
+EV,ExpressJet Airlines Inc.,51251,2559,49.93,68.45
+F9,Frontier Airlines Inc.,681,34,49.93,62.7
+FL,AirTran Airways Corporation,3181,155,48.73,66.33
+9E,Endeavor Air Inc.,17345,796,45.89,74.86
+YV,Mesa Airlines Inc.,544,23,42.28,68.57
+WN,Southwest Airlines Co.,12075,479,39.67,74.95
+VX,Virgin America,5127,191,37.25,81.76
+B6,JetBlue Airways,54137,1693,31.27,73.77
+AS,Alaska Airlines Inc.,712,20,28.09,85.25
+AA,American Airlines Inc.,32059,828,25.83,80.92
+UA,United Air Lines Inc.,57916,1476,25.49,78.03
+MQ,Envoy Air,25076,636,25.36,72.82
+DL,Delta Air Lines Inc.,47746,1171,24.53,81.62
+HA,Hawaiian Airlines Inc.,342,5,14.62,87.43
+US,US Airways Inc.,19842,246,12.4,82.01

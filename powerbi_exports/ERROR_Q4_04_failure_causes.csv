@@ -1,0 +1,39 @@
+Query:
+error_severity,
+    COUNT(*)                                               AS flight_count,
+    ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2)    AS pct_of_total,
+    ROUND(AVG(dep_delay), 1)                               AS avg_dep_delay,
+    ROUND(AVG(arr_delay), 1)                               AS avg_arr_delay,
+    COUNT(DISTINCT tailnum)                               AS planes_affected,
+    COUNT(DISTINCT carrier)                                AS carriers_affected
+FROM flights
+GROUP BY error_severity
+ORDER BY
+    CASE error_severity
+        WHEN 'MISSION_ABORTED'  THEN 1
+        WHEN 'CRITICAL_FAILURE' THEN 2
+        WHEN 'SEVERE_ANOMALY'   THEN 3
+        WHEN 'MODERATE_ANOMALY' THEN 4
+        WHEN 'MINOR_ANOMALY'    THEN 5
+        WHEN 'NOMINAL'          THEN 6
+    END;
+
+Error:
+Execution failed on sql 'error_severity,
+    COUNT(*)                                               AS flight_count,
+    ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2)    AS pct_of_total,
+    ROUND(AVG(dep_delay), 1)                               AS avg_dep_delay,
+    ROUND(AVG(arr_delay), 1)                               AS avg_arr_delay,
+    COUNT(DISTINCT tailnum)                               AS planes_affected,
+    COUNT(DISTINCT carrier)                                AS carriers_affected
+FROM flights
+GROUP BY error_severity
+ORDER BY
+    CASE error_severity
+        WHEN 'MISSION_ABORTED'  THEN 1
+        WHEN 'CRITICAL_FAILURE' THEN 2
+        WHEN 'SEVERE_ANOMALY'   THEN 3
+        WHEN 'MODERATE_ANOMALY' THEN 4
+        WHEN 'MINOR_ANOMALY'    THEN 5
+        WHEN 'NOMINAL'          THEN 6
+    END;': near "error_severity": syntax error

@@ -1,0 +1,29 @@
+Query:
+route, origin, dest,
+    COUNT(*)                                 AS missions,
+    ROUND(AVG(is_failure)   * 100, 2)        AS failure_pct,
+    ROUND(AVG(is_cancelled) * 100, 2)        AS abort_pct,
+    ROUND(AVG(arr_delay),   1)               AS avg_arr_delay,
+    ROUND(AVG(distance),    0)               AS avg_distance_miles,
+    ROUND(AVG(speed_mph),   1)               AS avg_speed,
+    COUNT(DISTINCT tailnum)                 AS planes_used
+FROM flights
+GROUP BY route, origin, dest
+HAVING missions >= 50
+ORDER BY failure_pct DESC
+LIMIT 20;
+
+Error:
+Execution failed on sql 'route, origin, dest,
+    COUNT(*)                                 AS missions,
+    ROUND(AVG(is_failure)   * 100, 2)        AS failure_pct,
+    ROUND(AVG(is_cancelled) * 100, 2)        AS abort_pct,
+    ROUND(AVG(arr_delay),   1)               AS avg_arr_delay,
+    ROUND(AVG(distance),    0)               AS avg_distance_miles,
+    ROUND(AVG(speed_mph),   1)               AS avg_speed,
+    COUNT(DISTINCT tailnum)                 AS planes_used
+FROM flights
+GROUP BY route, origin, dest
+HAVING missions >= 50
+ORDER BY failure_pct DESC
+LIMIT 20;': near "route": syntax error

@@ -1,0 +1,79 @@
+Query:
+-- Failure = cancelled OR dep_delay > 60 min
+WITH plane_seq AS (
+    SELECT
+        tailnum,
+        id,
+        time_hour,
+        is_failure,
+        ROW_NUMBER() OVER (PARTITION BY tailnum ORDER BY dep_datetime_ts) AS seq
+    FROM flights
+    WHERE tailnum IS NOT NULL
+),
+gaps AS (
+    SELECT
+        tailnum,
+        seq,
+        is_failure,
+        seq - COALESCE(
+            MAX(CASE WHEN is_failure = 1 THEN seq END)
+                OVER (PARTITION BY tailnum ORDER BY seq
+                      ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING),
+            0
+        ) AS missions_since_last_failure
+    FROM plane_seq
+),
+mtbf AS (
+    SELECT
+        tailnum,
+        COUNT(*)                                                         AS total_missions,
+        SUM(is_failure)                                                  AS total_failures,
+        ROUND(AVG(CASE WHEN is_failure=0 THEN missions_since_last_failure END), 1) AS mtbf,
+        ROUND(SUM(is_failure) * 100.0 / COUNT(*), 2)                    AS failure_rate_pct
+    FROM gaps
+    GROUP BY tailnum
+    HAVING total_missions >= 10
+)
+SELECT * FROM mtbf
+ORDER BY failure_rate_pct DESC
+LIMIT 50;
+
+Error:
+Execution failed on sql '-- Failure = cancelled OR dep_delay > 60 min
+WITH plane_seq AS (
+    SELECT
+        tailnum,
+        id,
+        time_hour,
+        is_failure,
+        ROW_NUMBER() OVER (PARTITION BY tailnum ORDER BY dep_datetime_ts) AS seq
+    FROM flights
+    WHERE tailnum IS NOT NULL
+),
+gaps AS (
+    SELECT
+        tailnum,
+        seq,
+        is_failure,
+        seq - COALESCE(
+            MAX(CASE WHEN is_failure = 1 THEN seq END)
+                OVER (PARTITION BY tailnum ORDER BY seq
+                      ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING),
+            0
+        ) AS missions_since_last_failure
+    FROM plane_seq
+),
+mtbf AS (
+    SELECT
+        tailnum,
+        COUNT(*)                                                         AS total_missions,
+        SUM(is_failure)                                                  AS total_failures,
+        ROUND(AVG(CASE WHEN is_failure=0 THEN missions_since_last_failure END), 1) AS mtbf,
+        ROUND(SUM(is_failure) * 100.0 / COUNT(*), 2)                    AS failure_rate_pct
+    FROM gaps
+    GROUP BY tailnum
+    HAVING total_missions >= 10
+)
+SELECT * FROM mtbf
+ORDER BY failure_rate_pct DESC
+LIMIT 50;': no such column: time_hour

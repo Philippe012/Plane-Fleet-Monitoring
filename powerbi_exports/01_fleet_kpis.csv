@@ -1,0 +1,2 @@
+total_missions,mission_success_rate_pct,on_time_rate_pct,abort_rate_pct,failure_rate_pct,avg_departure_delay_min,avg_arrival_delay_min,avg_mission_duration_min,avg_speed_mph,active_carriers,active_planes,total_routes
+328063,99.78,76.12,0.22,8.24,12.6,6.9,150.6,453.8,16,4037,223
